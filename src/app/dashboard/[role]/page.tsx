@@ -1,0 +1,22 @@
+import type { Metadata } from "next";
+import Link from "next/link";
+import { notFound, redirect } from "next/navigation";
+import { getCurrentUser } from "@/lib/auth-server";
+import { dashboardPath } from "@/lib/auth-routes";
+import { Icon } from "@/components/icons";
+
+const roleTitles = { customer: "Customer", technician: "Technician", admin: "Admin" } as const;
+type Props = { params: Promise<{ role: string }> };
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
+  const { role } = await params;
+  return { title: `${roleTitles[role as keyof typeof roleTitles] || "Dashboard"} dashboard` };
+}
+
+export default async function RoleDashboard({ params }: Props) {
+  const { role } = await params;
+  if (!(role in roleTitles)) notFound();
+  const user = await getCurrentUser();
+  if (!user) redirect(`/sign-in?next=${encodeURIComponent(`/dashboard/${role}`)}`);
+  if (user.role !== role) redirect(dashboardPath(user.role));
+  return <section className="dashboard-preview"><div className="container"><span className="eyebrow">{roleTitles[role as keyof typeof roleTitles].toUpperCase()} DASHBOARD</span><h1>Welcome back, {user.name.split(" ")[0]}.</h1><p>Your account is ready. The role dashboard and job tools are the next milestone.</p><div className="dashboard-preview-actions"><Link href="/dashboard/profile" className="button button-primary">Update profile <Icon name="arrow" /></Link><Link href="/services" className="button button-ghost">Browse services</Link></div></div></section>;
+}
