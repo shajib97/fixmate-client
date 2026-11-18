@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { categories, services } from "@/lib/catalog";
+import { categories } from "@/lib/catalog";
+import { getFeaturedServices } from "@/lib/service-api";
 import { ServiceCard } from "@/components/service-card";
 import { Icon } from "@/components/icons";
 
@@ -10,7 +11,8 @@ const steps = [
   { number: "04", icon: "shield", title: "Pay after the repair", text: "Review the completed work, then pay securely online." },
 ] as const;
 
-export default function Home() {
+export default async function Home() {
+  const featured = await getFeaturedServices();
   return (
     <>
       <section className="hero">
@@ -37,7 +39,7 @@ export default function Home() {
 
       <section className="category-strip" aria-label="Repair categories"><div className="container category-strip-inner"><span>WHAT NEEDS FIXING?</span><div className="category-strip-links">{categories.slice(0, 6).map((category) => <Link key={category.name} href={`/services?category=${encodeURIComponent(category.name)}`}><Icon name={category.icon} /> {category.name}</Link>)}</div></div></section>
 
-      <section className="section" id="services"><div className="container"><div className="section-heading"><div><span className="eyebrow">SAMPLE SERVICES</span><h2>Good hands for every kind of fix.</h2><p>Preview the service experience with example listings. Live, approved services will appear here once the database is connected.</p></div><Link className="text-link" href="/services">Browse all services <Icon name="arrow" /></Link></div><div className="service-grid">{services.slice(0, 6).map((service) => <ServiceCard key={service.id} service={service} />)}</div></div></section>
+      <section className="section" id="services"><div className="container"><div className="section-heading"><div><span className="eyebrow">{featured.preview ? "SAMPLE SERVICES" : "LATEST SERVICES"}</span><h2>Good hands for every kind of fix.</h2><p>{featured.preview ? "Preview the service experience with example listings. Live, approved services will appear here once the database is connected." : "Explore recently approved services from local technicians, with clear starting prices and a simple path to getting things working again."}</p></div><Link className="text-link" href="/services">Browse all services <Icon name="arrow" /></Link></div>{featured.items.length ? <div className="service-grid">{featured.items.map((service) => <ServiceCard key={service.id} service={service} />)}</div> : <div className="empty-state"><h3>No services available yet</h3><p>Approved technician services will appear here soon.</p></div>}</div></section>
 
       <section className="section how-section"><div className="container"><div className="center-heading"><span className="eyebrow">HOW FIXMATE WORKS</span><h2>A better way to get it fixed.</h2><p>Four simple steps from “it&apos;s broken” to “all sorted.”</p></div><div className="steps-grid">{steps.map((step) => <div className="step-card" key={step.number}><div className="step-icon"><Icon name={step.icon} /></div><span className="step-number">{step.number}</span><h3>{step.title}</h3><p>{step.text}</p></div>)}</div></div></section>
 

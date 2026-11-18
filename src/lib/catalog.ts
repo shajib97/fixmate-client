@@ -16,6 +16,7 @@ export type Service = {
   title: string;
   category: CategoryName;
   description: string;
+  image?: string;
   basePrice: number;
   estimatedDuration: string;
   serviceMode: "Home Visit" | "Shop Drop-off";

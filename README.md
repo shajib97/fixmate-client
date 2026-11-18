@@ -4,7 +4,7 @@ FixMate is an in-progress device and home appliance repair platform. Customers w
 
 ## Current state
 
-The first client milestone is implemented: a responsive landing page, a browsable sample service catalog with search and filters, service detail pages, an About page, and loading/error/404 states. The 12 catalog entries are **preview data in `src/lib/catalog.ts`**, not database records or approved live services. Sign-in and sign-up routes currently explain that account access is being built; they do not accept credentials.
+The public client includes a responsive landing page, a service catalog with search, filters, sorting and pagination, service detail pages, an About page, and loading/error/404 states. The public pages read approved services from the separate `fixmate-server` API when `FIXMATE_API_URL` is set. Without that setting, they show 12 clearly marked **preview entries from `src/lib/catalog.ts`**. Sign-in and sign-up routes currently explain that account access is being built; they do not accept credentials.
 
 ## Run locally
 
@@ -15,16 +15,17 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
+To use live database services, run the sibling `fixmate-server` project and copy `.env.local.example` to `.env.local`. The API URL is server-side only. If a configured API is unavailable, the page shows an error instead of silently showing preview data.
+
 ## Planned next milestones
 
-1. Express API and MongoDB collections for users, services, bookings, and payments.
-2. BetterAuth registration and login, with role-based protected routes and JWT-verified API access.
-3. Technician service management, admin approval, and database-backed public catalog search/filter/sort.
-4. Customer repair requests, enforced job-status transitions, dashboards, and Stripe Checkout after completion.
-5. ImgBB uploads, seeded connected test data, deployment configuration, and production checks.
+1. BetterAuth registration and login, with role-based protected routes and JWT-verified API access.
+2. Technician service management and admin approval in the separate backend.
+3. Customer repair requests, enforced job-status transitions, dashboards, and Stripe Checkout after completion.
+4. ImgBB uploads, seeded connected test data, deployment configuration, and production checks.
 
 ## Stack
 
-Next.js 16 App Router, React 19, TypeScript, Tailwind CSS 4, and custom CSS. The backend, authentication, database, image upload, and payment packages have not been installed yet.
+Next.js 16 App Router, React 19, TypeScript, Tailwind CSS 4, and custom CSS. The separate backend uses Express and MongoDB. Authentication, image upload, and payment packages have not been installed yet.
 
 Live URL and test credentials will be added when those systems are implemented and deployed.
