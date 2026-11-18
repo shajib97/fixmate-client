@@ -1,0 +1,5 @@
+"use client";
+import Link from "next/link";
+import { Icon } from "@/components/icons";
+
+export default function ErrorPage({ reset }: { error: Error; reset: () => void }) { return <section className="not-found"><div className="container"><span className="not-found-art"><Icon name="tools" /></span><span className="eyebrow">SOMETHING WENT WRONG</span><h1>We hit a little snag.</h1><p>Please try again. If the problem continues, head back to the home page.</p><div className="error-actions"><button type="button" onClick={reset} className="button button-primary">Try again</button><Link href="/" className="button button-ghost">Back to home <Icon name="arrow" /></Link></div></div></section>; }

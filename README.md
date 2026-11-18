@@ -1,36 +1,30 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# FixMate
 
-## Getting Started
+FixMate is an in-progress device and home appliance repair platform. Customers will be able to find a local technician, request a repair, track its status, and pay after the job is completed. Technicians will manage services and requests; admins will review listings and oversee the platform.
 
-First, run the development server:
+## Current state
+
+The first client milestone is implemented: a responsive landing page, a browsable sample service catalog with search and filters, service detail pages, an About page, and loading/error/404 states. The 12 catalog entries are **preview data in `src/lib/catalog.ts`**, not database records or approved live services. Sign-in and sign-up routes currently explain that account access is being built; they do not accept credentials.
+
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Planned next milestones
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Express API and MongoDB collections for users, services, bookings, and payments.
+2. BetterAuth registration and login, with role-based protected routes and JWT-verified API access.
+3. Technician service management, admin approval, and database-backed public catalog search/filter/sort.
+4. Customer repair requests, enforced job-status transitions, dashboards, and Stripe Checkout after completion.
+5. ImgBB uploads, seeded connected test data, deployment configuration, and production checks.
 
-## Learn More
+## Stack
 
-To learn more about Next.js, take a look at the following resources:
+Next.js 16 App Router, React 19, TypeScript, Tailwind CSS 4, and custom CSS. The backend, authentication, database, image upload, and payment packages have not been installed yet.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Live URL and test credentials will be added when those systems are implemented and deployed.

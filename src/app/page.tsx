@@ -1,69 +1,49 @@
-import Image from "next/image";
+import Link from "next/link";
+import { categories, services } from "@/lib/catalog";
+import { ServiceCard } from "@/components/service-card";
+import { Icon } from "@/components/icons";
+
+const steps = [
+  { number: "01", icon: "search", title: "Find your fix", text: "Explore trusted repair services for the devices and appliances you rely on." },
+  { number: "02", icon: "calendar", title: "Tell us what happened", text: "Share the problem and choose a day that works for you." },
+  { number: "03", icon: "tools", title: "Follow the progress", text: "Your technician updates the job from request to completion." },
+  { number: "04", icon: "shield", title: "Pay after the repair", text: "Review the completed work, then pay securely online." },
+] as const;
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
+    <>
+      <section className="hero">
+        <div className="container hero-grid">
+          <div className="hero-copy">
+            <span className="eyebrow"><span className="eyebrow-dot" /> REPAIRS MADE SIMPLE</span>
+            <h1>When things break, <em>we make it right.</em></h1>
+            <p>From cracked screens to quiet refrigerators, find a skilled local technician and stay in the loop until the job is done.</p>
+            <div className="hero-actions">
+              <Link className="button button-primary" href="/services">Explore services <Icon name="arrow" /></Link>
+              <Link className="button button-ghost" href="/about">See how it works <Icon name="arrow" /></Link>
+            </div>
+            <div className="hero-proof"><div className="avatar-stack"><span>AR</span><span>SM</span><span>TK</span></div><div><strong>One less thing to worry about</strong><small>Clear steps. Local expertise. Pay after service.</small></div></div>
+          </div>
+          <div className="hero-art" aria-label="Illustration of a technician repairing household devices" role="img">
+            <div className="hero-orbit orbit-one" /><div className="hero-orbit orbit-two" />
+            <div className="hero-device"><div className="device-top"><span /><span /><span /></div><div className="device-screen"><div className="screen-sun" /><div className="screen-mountain" /><div className="screen-check"><Icon name="check" /></div></div></div>
+            <div className="floating-card floating-card-top"><span className="floating-icon"><Icon name="shield" /></span><div><strong>Trusted local help</strong><small>Repair with confidence</small></div></div>
+            <div className="floating-card floating-card-bottom"><span className="floating-icon orange"><Icon name="tools" /></span><div><strong>Job completed</strong><small>Ready when you are</small></div><span className="success-tick"><Icon name="check" /></span></div>
+            <div className="spark spark-a">✦</div><div className="spark spark-b">✳</div><div className="spark spark-c">✦</div>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
-      </main>
-    </div>
+      </section>
+
+      <section className="category-strip" aria-label="Repair categories"><div className="container category-strip-inner"><span>WHAT NEEDS FIXING?</span><div className="category-strip-links">{categories.slice(0, 6).map((category) => <Link key={category.name} href={`/services?category=${encodeURIComponent(category.name)}`}><Icon name={category.icon} /> {category.name}</Link>)}</div></div></section>
+
+      <section className="section" id="services"><div className="container"><div className="section-heading"><div><span className="eyebrow">SAMPLE SERVICES</span><h2>Good hands for every kind of fix.</h2><p>Preview the service experience with example listings. Live, approved services will appear here once the database is connected.</p></div><Link className="text-link" href="/services">Browse all services <Icon name="arrow" /></Link></div><div className="service-grid">{services.slice(0, 6).map((service) => <ServiceCard key={service.id} service={service} />)}</div></div></section>
+
+      <section className="section how-section"><div className="container"><div className="center-heading"><span className="eyebrow">HOW FIXMATE WORKS</span><h2>A better way to get it fixed.</h2><p>Four simple steps from “it&apos;s broken” to “all sorted.”</p></div><div className="steps-grid">{steps.map((step) => <div className="step-card" key={step.number}><div className="step-icon"><Icon name={step.icon} /></div><span className="step-number">{step.number}</span><h3>{step.title}</h3><p>{step.text}</p></div>)}</div></div></section>
+
+      <section className="section categories-section"><div className="container"><div className="section-heading"><div><span className="eyebrow">FIND YOUR CATEGORY</span><h2>Whatever stopped working,<br />start here.</h2></div><p className="section-side-note">The right repair starts with the right specialist. Pick a category and see what is available.</p></div><div className="category-grid">{categories.map((category) => <Link className="category-card" href={`/services?category=${encodeURIComponent(category.name)}`} key={category.name}><span className={`category-icon category-${category.tone}`}><Icon name={category.icon} /></span><strong>{category.name}</strong><Icon name="arrow" /></Link>)}</div></div></section>
+
+      <section className="cta-section"><div className="container cta-inner"><div><span className="eyebrow">READY WHEN YOU ARE</span><h2>Get your day back on track.</h2><p>Find a repair service nearby and take the first step toward a working device.</p></div><Link href="/services" className="button button-light">Find a repair service <Icon name="arrow" /></Link></div></section>
+    </>
   );
 }
