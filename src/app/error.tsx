@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { Icon } from "@/components/icons";
+import { Button } from "@/components/ui/button";
 
 export default function ErrorPage({
   reset,
@@ -21,16 +22,14 @@ export default function ErrorPage({
           page.
         </p>
         <div className="error-actions">
-          <button
+          <Button
             type="button"
             onClick={reset}
             className="button button-primary"
           >
             Try again
-          </button>
-          <Link href="/" className="button button-ghost">
-            Back to home <Icon name="arrow" />
-          </Link>
+          </Button>
+          <Button asChild variant="outline" className="button button-ghost"><Link href="/">Back to home <Icon name="arrow" /></Link></Button>
         </div>
       </div>
     </section>

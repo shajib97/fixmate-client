@@ -4,6 +4,8 @@ import { notFound, redirect } from "next/navigation";
 import { getCurrentUser } from "@/lib/auth-server";
 import { dashboardPath } from "@/lib/auth-routes";
 import { Icon } from "@/components/icons";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 
 const roleTitles = { customer: "Customer", technician: "Technician", admin: "Admin" } as const;
 type Props = { params: Promise<{ role: string }> };
@@ -18,5 +20,5 @@ export default async function RoleDashboard({ params }: Props) {
   const user = await getCurrentUser();
   if (!user) redirect(`/sign-in?next=${encodeURIComponent(`/dashboard/${role}`)}`);
   if (user.role !== role) redirect(dashboardPath(user.role));
-  return <section className="dashboard-preview"><div className="container"><span className="eyebrow">{roleTitles[role as keyof typeof roleTitles].toUpperCase()} DASHBOARD</span><h1>Welcome back, {user.name.split(" ")[0]}.</h1><p>Your account is ready. The role dashboard and job tools are the next milestone.</p><div className="dashboard-preview-actions"><Link href="/dashboard/profile" className="button button-primary">Update profile <Icon name="arrow" /></Link><Link href="/services" className="button button-ghost">Browse services</Link></div></div></section>;
+  return <section className="dashboard-preview"><div className="container"><Card className="dashboard-card"><span className="eyebrow">{roleTitles[role as keyof typeof roleTitles].toUpperCase()} DASHBOARD</span><h1>Welcome back, {user.name.split(" ")[0]}.</h1><p>Your account is ready. The role dashboard and job tools are the next milestone.</p><div className="dashboard-preview-actions"><Button asChild className="button button-primary"><Link href="/dashboard/profile">Update profile <Icon name="arrow" /></Link></Button><Button asChild variant="outline" className="button button-ghost"><Link href="/services">Browse services</Link></Button></div></Card></div></section>;
 }

@@ -3,6 +3,8 @@ import { categories } from "@/lib/catalog";
 import { getFeaturedServices } from "@/lib/service-api";
 import { ServiceCard } from "@/components/service-card";
 import { Icon } from "@/components/icons";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
 
 const steps = [
   {
@@ -49,12 +51,8 @@ export default async function Home() {
               technician and stay in the loop until the job is done.
             </p>
             <div className="hero-actions">
-              <Link className="button button-primary" href="/services">
-                Explore services <Icon name="arrow" />
-              </Link>
-              <Link className="button button-ghost" href="/about">
-                See how it works <Icon name="arrow" />
-              </Link>
+              <Button asChild className="button button-primary"><Link href="/services">Explore services <Icon name="arrow" /></Link></Button>
+              <Button asChild variant="outline" className="button button-ghost"><Link href="/about">See how it works <Icon name="arrow" /></Link></Button>
             </div>
             <div className="hero-proof">
               <div className="avatar-stack">
@@ -89,7 +87,7 @@ export default async function Home() {
                 </div>
               </div>
             </div>
-            <div className="floating-card floating-card-top">
+            <Card className="floating-card floating-card-top">
               <span className="floating-icon">
                 <Icon name="shield" />
               </span>
@@ -97,8 +95,8 @@ export default async function Home() {
                 <strong>Trusted local help</strong>
                 <small>Repair with confidence</small>
               </div>
-            </div>
-            <div className="floating-card floating-card-bottom">
+            </Card>
+            <Card className="floating-card floating-card-bottom">
               <span className="floating-icon orange">
                 <Icon name="tools" />
               </span>
@@ -109,7 +107,7 @@ export default async function Home() {
               <span className="success-tick">
                 <Icon name="check" />
               </span>
-            </div>
+            </Card>
             <div className="spark spark-a">✦</div>
             <div className="spark spark-b">✳</div>
             <div className="spark spark-c">✦</div>
@@ -158,10 +156,10 @@ export default async function Home() {
               ))}
             </div>
           ) : (
-            <div className="empty-state">
+            <Card className="empty-state">
               <h3>No services available yet</h3>
               <p>Approved technician services will appear here soon.</p>
-            </div>
+            </Card>
           )}
         </div>
       </section>
@@ -175,14 +173,14 @@ export default async function Home() {
           </div>
           <div className="steps-grid">
             {steps.map((step) => (
-              <div className="step-card" key={step.number}>
+              <Card className="step-card" key={step.number}>
                 <div className="step-icon">
                   <Icon name={step.icon} />
                 </div>
                 <span className="step-number">{step.number}</span>
                 <h3>{step.title}</h3>
                 <p>{step.text}</p>
-              </div>
+              </Card>
             ))}
           </div>
         </div>
@@ -206,10 +204,10 @@ export default async function Home() {
           </div>
           <div className="category-grid">
             {categories.map((category) => (
+              <Card className="category-shell" key={category.name}>
               <Link
                 className="category-card"
                 href={`/services?category=${encodeURIComponent(category.name)}`}
-                key={category.name}
               >
                 <span className={`category-icon category-${category.tone}`}>
                   <Icon name={category.icon} />
@@ -217,6 +215,7 @@ export default async function Home() {
                 <strong>{category.name}</strong>
                 <Icon name="arrow" />
               </Link>
+              </Card>
             ))}
           </div>
         </div>
@@ -232,9 +231,7 @@ export default async function Home() {
               working device.
             </p>
           </div>
-          <Link href="/services" className="button button-light">
-            Find a repair service <Icon name="arrow" />
-          </Link>
+          <Button asChild className="button button-light"><Link href="/services">Find a repair service <Icon name="arrow" /></Link></Button>
         </div>
       </section>
     </>

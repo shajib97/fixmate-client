@@ -5,6 +5,11 @@ import { useState, type FormEvent } from "react";
 import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
 import type { AuthUser } from "@/lib/auth-server";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
 
 export function ProfileForm({ user }: { user: AuthUser }) {
   const router = useRouter();
@@ -26,5 +31,5 @@ export function ProfileForm({ user }: { user: AuthUser }) {
       setBusy(false);
     }
   }
-  return <form className="profile-form" onSubmit={submit}><label>Full name<input name="name" defaultValue={user.name} required /></label><label>Email<input value={user.email} readOnly /></label><label>Role<input value={user.role} readOnly /></label><label>Phone<input name="phone" defaultValue={user.phone || ""} /></label><label>Area<input name="area" defaultValue={user.area || ""} /></label><label>Bio<textarea name="bio" rows={4} defaultValue={user.bio || ""} /></label><button type="submit" className="button button-primary" disabled={busy}>{busy ? "Saving..." : "Save profile"}</button></form>;
+  return <Card className="profile-card"><form className="profile-form" onSubmit={submit}><Label htmlFor="profile-name">Full name<Input id="profile-name" name="name" defaultValue={user.name} required /></Label><Label htmlFor="profile-email">Email<Input id="profile-email" value={user.email} readOnly /></Label><Label htmlFor="profile-role">Role<Input id="profile-role" value={user.role} readOnly /></Label><Label htmlFor="profile-phone">Phone<Input id="profile-phone" name="phone" defaultValue={user.phone || ""} /></Label><Label htmlFor="profile-area">Area<Input id="profile-area" name="area" defaultValue={user.area || ""} /></Label><Label htmlFor="profile-bio">Bio<Textarea id="profile-bio" name="bio" rows={4} defaultValue={user.bio || ""} /></Label><Button type="submit" className="button button-primary" disabled={busy}>{busy ? "Saving..." : "Save profile"}</Button></form></Card>;
 }

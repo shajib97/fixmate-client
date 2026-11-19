@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
@@ -9,6 +8,11 @@ import { toast } from "sonner";
 import { Icon } from "@/components/icons";
 import { authClient } from "@/lib/auth-client";
 import { dashboardPath } from "@/lib/auth-routes";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "@/components/ui/dropdown-menu";
+import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 
 const links = [
   { href: "/", label: "Home" },
@@ -53,10 +57,7 @@ export function SiteHeader() {
     <header className="site-header">
       <div className="container nav-inner">
         <Brand />
-        <nav
-          className={`nav-links${open ? " nav-open" : ""}`}
-          aria-label="Main navigation"
-        >
+        <nav className="nav-links" aria-label="Main navigation">
           {links.map((link) => (
             <Link
               key={link.href}
@@ -67,25 +68,18 @@ export function SiteHeader() {
                   ? "active"
                   : ""
               }
-              onClick={() => setOpen(false)}
             >
               {link.label}
             </Link>
           ))}
-          {!isPending && <div className="mobile-auth">{user ? <><Link href={dashboardPath(user.role)} onClick={() => setOpen(false)}>Dashboard</Link><button type="button" onClick={signOut}>Sign out</button></> : <><Link href="/sign-in" onClick={() => setOpen(false)}>Sign in</Link><Link href="/sign-up" onClick={() => setOpen(false)}>Create account</Link></>}</div>}
         </nav>
         <div className="nav-actions">
-          {!isPending && (user ? <details className="profile-menu"><summary aria-label="Open profile menu"><span className="profile-avatar">{user.image ? <Image src={user.image} alt="" width={39} height={39} unoptimized /> : user.name?.slice(0, 1).toUpperCase()}</span></summary><div className="profile-dropdown"><strong>{user.name}</strong><span className="profile-role">{user.role}</span><Link href={dashboardPath(user.role)}>Dashboard</Link><Link href="/dashboard/profile">Update profile</Link><button type="button" onClick={signOut}>Sign out</button></div></details> : <><Link className="sign-in-link" href="/sign-in">Sign in</Link><Link className="button button-primary nav-sign-up" href="/sign-up">Get started <Icon name="arrow" /></Link></>)}
+          {!isPending && (user ? <DropdownMenu><DropdownMenuTrigger asChild><Button variant="ghost" size="icon-lg" aria-label="Open profile menu"><Avatar size="lg"><AvatarImage src={user.image || undefined} alt={user.name} /><AvatarFallback>{user.name?.slice(0, 1).toUpperCase()}</AvatarFallback></Avatar></Button></DropdownMenuTrigger><DropdownMenuContent align="end" className="w-56"><div className="flex flex-col gap-1 px-2 py-2"><strong>{user.name}</strong><Badge variant="secondary" className="w-fit capitalize">{user.role}</Badge></div><DropdownMenuSeparator /><DropdownMenuItem asChild><Link href={dashboardPath(user.role)}>Dashboard</Link></DropdownMenuItem><DropdownMenuItem asChild><Link href="/dashboard/profile">Update profile</Link></DropdownMenuItem><DropdownMenuSeparator /><DropdownMenuItem onSelect={signOut}>Sign out</DropdownMenuItem></DropdownMenuContent></DropdownMenu> : <><Button variant="ghost" asChild><Link href="/sign-in">Sign in</Link></Button><Button className="button button-primary nav-sign-up" asChild><Link href="/sign-up">Get started <Icon name="arrow" /></Link></Button></>)}
         </div>
-        <button
-          className="menu-button"
-          type="button"
-          aria-label={open ? "Close menu" : "Open menu"}
-          aria-expanded={open}
-          onClick={() => setOpen(!open)}
-        >
-          <Icon name={open ? "close" : "menu"} />
-        </button>
+        <Sheet open={open} onOpenChange={setOpen}>
+          <SheetTrigger asChild><Button variant="outline" size="icon" className="menu-button" aria-label="Open menu"><Icon name="menu" /></Button></SheetTrigger>
+          <SheetContent><SheetHeader><SheetTitle>FixMate menu</SheetTitle><SheetDescription>Find repairs and manage your account.</SheetDescription></SheetHeader><nav className="flex flex-col gap-2 px-4" aria-label="Mobile navigation">{links.map((link) => <Button key={link.href} variant={pathname === link.href ? "secondary" : "ghost"} asChild className="justify-start"><Link href={link.href} onClick={() => setOpen(false)}>{link.label}</Link></Button>)}</nav><div className="mt-auto flex flex-col gap-2 p-4">{!isPending && (user ? <><Button asChild><Link href={dashboardPath(user.role)} onClick={() => setOpen(false)}>Dashboard</Link></Button><Button variant="outline" asChild><Link href="/dashboard/profile" onClick={() => setOpen(false)}>Update profile</Link></Button><Button variant="ghost" onClick={signOut}>Sign out</Button></> : <><Button variant="outline" asChild><Link href="/sign-in" onClick={() => setOpen(false)}>Sign in</Link></Button><Button asChild><Link href="/sign-up" onClick={() => setOpen(false)}>Create account</Link></Button></>)}</div></SheetContent>
+        </Sheet>
       </div>
     </header>
   );

@@ -4,6 +4,11 @@ import { notFound } from "next/navigation";
 import { getService } from "@/lib/service-api";
 import { ServiceArt } from "@/components/service-card";
 import { Icon } from "@/components/icons";
+import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card } from "@/components/ui/card";
+import { Separator } from "@/components/ui/separator";
 
 type Props = { params: Promise<{ id: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -41,8 +46,8 @@ export default async function ServiceDetailsPage({ params }: Props) {
               </p>
             </div>
           </div>
-          <aside className="detail-side">
-            <span className="detail-category">{service.category}</span>
+          <Card className="detail-side" role="complementary">
+            <Badge variant="secondary" className="detail-category">{service.category}</Badge>
             <h1>{service.title}</h1>
             <div className="detail-facts">
               <div>
@@ -67,7 +72,7 @@ export default async function ServiceDetailsPage({ params }: Props) {
                 </span>
               </div>
             </div>
-            <div className="detail-price">
+            <Separator /><div className="detail-price">
               <span>Starting at</span>
               <strong>${service.basePrice}</strong>
               <small>
@@ -79,24 +84,21 @@ export default async function ServiceDetailsPage({ params }: Props) {
                 Repair requests will open when customer accounts and bookings
                 are connected.
               </p>
-              <Link className="button button-primary" href="/services">
-                Explore more services <Icon name="arrow" />
-              </Link>
+              <Button asChild className="button button-primary"><Link href="/services">Explore more services <Icon name="arrow" /></Link></Button>
             </div>
-            <div className="technician-card">
-              <span className="technician-avatar">
+            <Card className="technician-card"><Avatar size="lg" className="technician-avatar"><AvatarFallback>
                 {service.technicianName
                   .split(" ")
                   .map((part) => part[0])
                   .join("")}
-              </span>
+              </AvatarFallback></Avatar>
               <div>
                 <small>YOUR TECHNICIAN</small>
                 <strong>{service.technicianName}</strong>
                 <p>{service.technicianBio}</p>
               </div>
-            </div>
-          </aside>
+            </Card>
+          </Card>
         </div>
       </section>
     </>

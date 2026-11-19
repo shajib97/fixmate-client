@@ -7,6 +7,11 @@ import { toast } from "sonner";
 import { authClient } from "@/lib/auth-client";
 import { dashboardPath } from "@/lib/auth-routes";
 import { Icon } from "@/components/icons";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 
 type Mode = "sign-in" | "sign-up";
 type Fields = "name" | "email" | "password";
@@ -55,5 +60,40 @@ export function AuthForm({ mode }: { mode: Mode }) {
     }
   }
 
-  return <section className="auth-section"><div className="auth-card"><div className="auth-head"><span className="step-icon"><Icon name={signingUp ? "tools" : "shield"} /></span><span className="eyebrow">{signingUp ? "JOIN FIXMATE" : "WELCOME BACK"}</span><h1>{signingUp ? "Create your account." : "Sign in to FixMate."}</h1><p>{signingUp ? "Choose how you will use FixMate and get started." : "Pick up where you left off and keep your repairs moving."}</p></div><form onSubmit={submit} noValidate>{signingUp && <><label className="auth-label" htmlFor="auth-name">Full name</label><input id="auth-name" name="name" autoComplete="name" placeholder="Your full name" aria-invalid={!!errors.name} /><span className="field-error">{errors.name}</span></>}<label className="auth-label" htmlFor="auth-email">Email address</label><input id="auth-email" name="email" type="email" autoComplete="email" placeholder="you@example.com" aria-invalid={!!errors.email} /><span className="field-error">{errors.email}</span><label className="auth-label" htmlFor="auth-password">Password</label><input id="auth-password" name="password" type="password" autoComplete={signingUp ? "new-password" : "current-password"} placeholder={signingUp ? "6+ characters, upper and lowercase" : "Your password"} aria-invalid={!!errors.password} /><span className="field-error">{errors.password}</span>{signingUp && <fieldset className="role-choice"><legend>I am joining as a</legend><label className={role === "customer" ? "selected" : ""}><input type="radio" name="role" value="customer" checked={role === "customer"} onChange={() => setRole("customer")} /><strong>Customer</strong><small>Find and request repairs</small></label><label className={role === "technician" ? "selected" : ""}><input type="radio" name="role" value="technician" checked={role === "technician"} onChange={() => setRole("technician")} /><strong>Technician</strong><small>Offer your repair services</small></label></fieldset>}<button className="button button-primary auth-submit" disabled={busy} type="submit">{busy ? "Please wait..." : signingUp ? "Create account" : "Sign in"} <Icon name="arrow" /></button></form><p className="auth-switch">{signingUp ? "Already have an account?" : "New to FixMate?"} <Link href={signingUp ? "/sign-in" : "/sign-up"}>{signingUp ? "Sign in" : "Create an account"}</Link></p></div></section>;
+  return (
+    <section className="auth-section">
+      <Card className="auth-card">
+        <CardHeader className="auth-head px-0">
+          <span className="step-icon"><Icon name={signingUp ? "tools" : "shield"} /></span>
+          <span className="eyebrow">{signingUp ? "JOIN FIXMATE" : "WELCOME BACK"}</span>
+          <h1>{signingUp ? "Create your account." : "Sign in to FixMate."}</h1>
+          <p>{signingUp ? "Choose how you will use FixMate and get started." : "Pick up where you left off and keep your repairs moving."}</p>
+        </CardHeader>
+        <CardContent className="px-0">
+          <form onSubmit={submit} noValidate>
+            {signingUp && <>
+              <Label className="auth-label" htmlFor="auth-name">Full name</Label>
+              <Input id="auth-name" name="name" autoComplete="name" placeholder="Your full name" aria-invalid={!!errors.name} aria-describedby={errors.name ? "name-error" : undefined} />
+              <span id="name-error" className="field-error">{errors.name}</span>
+            </>}
+            <Label className="auth-label" htmlFor="auth-email">Email address</Label>
+            <Input id="auth-email" name="email" type="email" autoComplete="email" placeholder="you@example.com" aria-invalid={!!errors.email} aria-describedby={errors.email ? "email-error" : undefined} />
+            <span id="email-error" className="field-error">{errors.email}</span>
+            <Label className="auth-label" htmlFor="auth-password">Password</Label>
+            <Input id="auth-password" name="password" type="password" autoComplete={signingUp ? "new-password" : "current-password"} placeholder={signingUp ? "6+ characters, upper and lowercase" : "Your password"} aria-invalid={!!errors.password} aria-describedby={errors.password ? "password-error" : undefined} />
+            <span id="password-error" className="field-error">{errors.password}</span>
+            {signingUp && <fieldset className="role-choice">
+              <legend>I am joining as a</legend>
+              <RadioGroup value={role} onValueChange={(value) => setRole(value as "customer" | "technician")} className="col-span-2 grid grid-cols-2 gap-2">
+                <Label className={role === "customer" ? "selected" : ""} htmlFor="role-customer"><RadioGroupItem id="role-customer" value="customer" /><strong>Customer</strong><small>Find and request repairs</small></Label>
+                <Label className={role === "technician" ? "selected" : ""} htmlFor="role-technician"><RadioGroupItem id="role-technician" value="technician" /><strong>Technician</strong><small>Offer your repair services</small></Label>
+              </RadioGroup>
+            </fieldset>}
+            <Button className="button button-primary auth-submit" disabled={busy} type="submit">{busy ? "Please wait..." : signingUp ? "Create account" : "Sign in"} <Icon name="arrow" /></Button>
+          </form>
+          <p className="auth-switch">{signingUp ? "Already have an account?" : "New to FixMate?"} <Link href={signingUp ? "/sign-in" : "/sign-up"}>{signingUp ? "Sign in" : "Create an account"}</Link></p>
+        </CardContent>
+      </Card>
+    </section>
+  );
 }

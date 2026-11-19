@@ -1,6 +1,9 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Icon } from "@/components/icons";
+import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
+import { Card, CardContent } from "@/components/ui/card";
 import type { Service } from "@/lib/catalog";
 
 export function ServiceArt({
@@ -36,7 +39,7 @@ export function ServiceArt({
 
 export function ServiceCard({ service }: { service: Service }) {
   return (
-    <article className="service-card">
+    <Card className="service-card">
       <Link
         href={`/services/${service.id}`}
         className="service-card-art-link"
@@ -44,10 +47,10 @@ export function ServiceCard({ service }: { service: Service }) {
       >
         <ServiceArt service={service} />
       </Link>
-      <div className="service-card-body">
+      <CardContent className="service-card-body">
         <div className="service-meta">
-          <span>{service.category}</span>
-          <span>{service.serviceMode}</span>
+          <Badge variant="secondary">{service.category}</Badge>
+          <Badge variant="outline">{service.serviceMode}</Badge>
         </div>
         <h3>
           <Link href={`/services/${service.id}`}>{service.title}</Link>
@@ -60,15 +63,13 @@ export function ServiceCard({ service }: { service: Service }) {
             <small>Starts at</small>
             <strong>${service.basePrice}</strong>
           </div>
-          <Link
-            href={`/services/${service.id}`}
-            className="round-arrow"
-            aria-label={`View details for ${service.title}`}
-          >
-            <Icon name="arrow" />
-          </Link>
+          <Button asChild variant="outline" size="icon" className="round-arrow">
+            <Link href={`/services/${service.id}`} aria-label={`View details for ${service.title}`}>
+              <Icon name="arrow" />
+            </Link>
+          </Button>
         </div>
-      </div>
-    </article>
+      </CardContent>
+    </Card>
   );
 }

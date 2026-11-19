@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Icon } from "@/components/icons";
+import { Button } from "@/components/ui/button";
 
 export default function NotFound() {
   return (
@@ -14,9 +15,7 @@ export default function NotFound() {
           The page may have moved or the link may be broken. Let&apos;s get you
           back on track.
         </p>
-        <Link href="/" className="button button-primary">
-          Back to home <Icon name="arrow" />
-        </Link>
+        <Button asChild className="button button-primary"><Link href="/">Back to home <Icon name="arrow" /></Link></Button>
       </div>
     </section>
   );
