@@ -16,6 +16,8 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 import { privateApi } from "@/lib/private-api";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
 
 const statusLabels = {
   requested: "Requested",
@@ -35,6 +37,9 @@ type RepairRequest = {
   preferredDate: string;
   problemDescription: string;
   status: keyof typeof statusLabels;
+  basePrice: number;
+  finalAmount: number;
+  paymentStatus: "paid" | "unpaid";
 };
 
 export function TechnicianRequests() {
@@ -69,19 +74,23 @@ export function TechnicianRequests() {
     return () => controller.abort();
   }, []);
 
-  async function updateStatus(id: string, status: "accepted" | "rejected") {
+  async function updateStatus(
+    id: string,
+    status: "accepted" | "rejected" | "in-progress" | "completed",
+    finalAmount?: number,
+  ) {
     setUpdatingId(id);
 
     try {
       const updated = await privateApi<RepairRequest>(
         `/api/bookings/${id}/status`,
-        { method: "PATCH", body: JSON.stringify({ status }) },
+        { method: "PATCH", body: JSON.stringify({ status, finalAmount }) },
       );
 
       setRequests((current) =>
         current.map((request) => (request._id === id ? updated : request)),
       );
-      toast.success(`Request ${status}.`);
+      toast.success(`Request updated to ${statusLabels[status]}.`);
     } catch (error) {
       toast.error(
         error instanceof Error
@@ -151,6 +160,79 @@ export function TechnicianRequests() {
                   </AlertDialogFooter>
                 </AlertDialogContent>
               </AlertDialog>
+            </div>
+          )}
+          {request.status === "accepted" && (
+            <Button
+              className="w-fit"
+              disabled={updatingId !== null}
+              onClick={() => void updateStatus(request._id, "in-progress")}
+            >
+              {updatingId === request._id ? "Starting…" : "Start Work"}
+            </Button>
+          )}
+
+          {request.status === "in-progress" && (
+            <AlertDialog>
+              <AlertDialogTrigger asChild>
+                <Button className="w-fit" disabled={updatingId !== null}>
+                  Mark Completed
+                </Button>
+              </AlertDialogTrigger>
+
+              <AlertDialogContent>
+                <AlertDialogHeader>
+                  <AlertDialogTitle>Complete this repair?</AlertDialogTitle>
+                  <AlertDialogDescription>
+                    Enter the final price the customer will pay.
+                  </AlertDialogDescription>
+                </AlertDialogHeader>
+
+                <form
+                  className="space-y-4"
+                  onSubmit={(event) => {
+                    event.preventDefault();
+                    const data = new FormData(event.currentTarget);
+                    const amount = Number(data.get("finalAmount"));
+                    void updateStatus(request._id, "completed", amount);
+                  }}
+                >
+                  <div className="space-y-2">
+                    <Label htmlFor={`final-amount-${request._id}`}>
+                      Final price (USD)
+                    </Label>
+                    <Input
+                      id={`final-amount-${request._id}`}
+                      name="finalAmount"
+                      type="number"
+                      min="0.01"
+                      step="0.01"
+                      defaultValue={request.basePrice}
+                      required
+                    />
+                  </div>
+
+                  <AlertDialogFooter>
+                    <AlertDialogCancel disabled={updatingId !== null}>
+                      Go back
+                    </AlertDialogCancel>
+                    <Button type="submit" disabled={updatingId !== null}>
+                      {updatingId === request._id
+                        ? "Saving…"
+                        : "Confirm completion"}
+                    </Button>
+                  </AlertDialogFooter>
+                </form>
+              </AlertDialogContent>
+            </AlertDialog>
+          )}
+
+          {request.status === "completed" && (
+            <div className="flex flex-wrap items-center gap-2">
+              <p>Final price: ${request.finalAmount.toFixed(2)}</p>
+              <Badge variant="outline">
+                {request.paymentStatus === "paid" ? "Paid" : "Unpaid"}
+              </Badge>
             </div>
           )}
         </Card>
