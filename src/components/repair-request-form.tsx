@@ -72,8 +72,8 @@ export function RepairRequestForm({ serviceId, name, email, phone }: Props) {
     return (
       <div className="space-y-3">
         <p>Your request was sent to the technician.</p>
-        <Link href="/dashboard/customer" className="underline">
-          Back to your dashboard
+        <Link href="/dashboard/customer/bookings" className="underline">
+          View my bookings
         </Link>
       </div>
     );
