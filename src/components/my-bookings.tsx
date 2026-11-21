@@ -6,6 +6,17 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { privateApi } from "@/lib/private-api";
+import { toast } from "sonner";
+import {
+  AlertDialog,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+} from "@/components/ui/alert-dialog";
 
 const statusLabels = {
   requested: "Requested",
@@ -36,6 +47,31 @@ export function MyBookings() {
   const [bookings, setBookings] = useState<Booking[]>([]);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
+  const [cancellingId, setCancellingId] = useState<string | null>(null);
+
+  async function cancelBooking(id: string) {
+    setCancellingId(id);
+
+    try {
+      const updated = await privateApi<Booking>(`/api/bookings/${id}/cancel`, {
+        method: "PATCH",
+      });
+
+      setBookings((current) =>
+        current.map((booking) => (booking._id === id ? updated : booking)),
+      );
+
+      toast.success("Repair request cancelled.");
+    } catch (error) {
+      toast.error(
+        error instanceof Error
+          ? error.message
+          : "Could not cancel the request.",
+      );
+    } finally {
+      setCancellingId(null);
+    }
+  }
 
   useEffect(() => {
     const controller = new AbortController();
@@ -100,6 +136,46 @@ export function MyBookings() {
             <p>Final amount: {priceFormatter.format(booking.finalAmount)}</p>
           ) : (
             <p>Starting price: {priceFormatter.format(booking.basePrice)}</p>
+          )}
+          {booking.status === "requested" && (
+            <AlertDialog>
+              <AlertDialogTrigger asChild>
+                <Button
+                  variant="outline"
+                  className="w-fit"
+                  disabled={cancellingId !== null}
+                >
+                  Cancel request
+                </Button>
+              </AlertDialogTrigger>
+
+              <AlertDialogContent>
+                <AlertDialogHeader>
+                  <AlertDialogTitle>
+                    Cancel this repair request?
+                  </AlertDialogTitle>
+                  <AlertDialogDescription>
+                    You can submit a new request for this service later.
+                  </AlertDialogDescription>
+                </AlertDialogHeader>
+
+                <AlertDialogFooter>
+                  <AlertDialogCancel disabled={cancellingId === booking._id}>
+                    Keep request
+                  </AlertDialogCancel>
+
+                  <Button
+                    variant="destructive"
+                    disabled={cancellingId !== null}
+                    onClick={() => void cancelBooking(booking._id)}
+                  >
+                    {cancellingId === booking._id
+                      ? "Cancelling…"
+                      : "Confirm cancellation"}
+                  </Button>
+                </AlertDialogFooter>
+              </AlertDialogContent>
+            </AlertDialog>
           )}
         </Card>
       ))}

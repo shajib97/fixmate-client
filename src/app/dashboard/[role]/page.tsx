@@ -65,6 +65,15 @@ export default async function RoleDashboard({ params }: Props) {
                     My services
                   </Link>
                 </Button>
+                <Button
+                  asChild
+                  variant="outline"
+                  className="button button-ghost"
+                >
+                  <Link href="/dashboard/technician/requests">
+                    Repair Requests
+                  </Link>
+                </Button>
               </>
             )}
             {role === "admin" && (
