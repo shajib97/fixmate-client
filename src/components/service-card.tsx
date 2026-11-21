@@ -58,6 +58,7 @@ export function ServiceCard({ service }: { service: Service }) {
         <p className="service-location">
           <Icon name="pin" /> {service.serviceArea}
         </p>
+        <p className="service-technician">By {service.technicianName}</p>
         <div className="service-card-bottom">
           <div>
             <small>Starts at</small>

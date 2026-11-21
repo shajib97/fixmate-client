@@ -20,5 +20,24 @@ export default async function RoleDashboard({ params }: Props) {
   const user = await getCurrentUser();
   if (!user) redirect(`/sign-in?next=${encodeURIComponent(`/dashboard/${role}`)}`);
   if (user.role !== role) redirect(dashboardPath(user.role));
-  return <section className="dashboard-preview"><div className="container"><Card className="dashboard-card"><span className="eyebrow">{roleTitles[role as keyof typeof roleTitles].toUpperCase()} DASHBOARD</span><h1>Welcome back, {user.name.split(" ")[0]}.</h1><p>Your account is ready. The role dashboard and job tools are the next milestone.</p><div className="dashboard-preview-actions"><Button asChild className="button button-primary"><Link href="/dashboard/profile">Update profile <Icon name="arrow" /></Link></Button><Button asChild variant="outline" className="button button-ghost"><Link href="/services">Browse services</Link></Button></div></Card></div></section>;
+  return (
+    <section className="dashboard-preview">
+      <div className="container">
+        <Card className="dashboard-card">
+          <span className="eyebrow">{roleTitles[role as keyof typeof roleTitles].toUpperCase()} DASHBOARD</span>
+          <h1>Welcome back, {user.name.split(" ")[0]}.</h1>
+          <p>{role === "technician" ? "Manage your repair services and submit new listings for approval." : role === "admin" ? "Review technician services before they appear in the public catalog." : "Explore repair services while your booking tools are being prepared."}</p>
+          <div className="dashboard-preview-actions flex-wrap">
+            {role === "technician" && <>
+              <Button asChild className="button button-primary"><Link href="/dashboard/technician/add-service">Add service <Icon name="arrow" /></Link></Button>
+              <Button asChild variant="outline" className="button button-ghost"><Link href="/dashboard/technician/my-services">My services</Link></Button>
+            </>}
+            {role === "admin" && <Button asChild className="button button-primary"><Link href="/dashboard/admin/services">Review services <Icon name="arrow" /></Link></Button>}
+            <Button asChild variant="outline" className="button button-ghost"><Link href="/dashboard/profile">Update profile</Link></Button>
+            <Button asChild variant="outline" className="button button-ghost"><Link href="/services">Browse services</Link></Button>
+          </div>
+        </Card>
+      </div>
+    </section>
+  );
 }

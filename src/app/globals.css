@@ -78,3 +78,4 @@ p { color: var(--copy); }
 [data-slot="input"], [data-slot="native-select"] { height: 44px; }
 [data-slot="card"].auth-card { gap: 0; }
 [data-slot="card"].detail-side { gap: 0; }
+.service-technician { margin: 0 0 12px; color: #63736e; font-size: 12px; }
