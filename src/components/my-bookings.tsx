@@ -48,6 +48,7 @@ export function MyBookings() {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
   const [cancellingId, setCancellingId] = useState<string | null>(null);
+  const [payingId, setPayingId] = useState<string | null>(null);
 
   async function cancelBooking(id: string) {
     setCancellingId(id);
@@ -72,7 +73,28 @@ export function MyBookings() {
       setCancellingId(null);
     }
   }
+  async function startCheckout(bookingId: string) {
+    setPayingId(bookingId);
 
+    try {
+      const { url } = await privateApi<{ url: string }>(
+        "/api/payments/create-checkout-session",
+        {
+          method: "POST",
+          body: JSON.stringify({ bookingId }),
+        },
+      );
+
+      window.location.assign(url);
+    } catch (error) {
+      toast.error(
+        error instanceof Error
+          ? error.message
+          : "Could not open Stripe Checkout.",
+      );
+      setPayingId(null);
+    }
+  }
   useEffect(() => {
     const controller = new AbortController();
 
@@ -177,6 +199,16 @@ export function MyBookings() {
               </AlertDialogContent>
             </AlertDialog>
           )}
+          {booking.status === "completed" &&
+            booking.paymentStatus === "unpaid" && (
+              <Button
+                className="button button-primary w-fit"
+                disabled={payingId !== null}
+                onClick={() => void startCheckout(booking._id)}
+              >
+                {payingId === booking._id ? "Opening Checkout…" : "Pay Now"}
+              </Button>
+            )}
         </Card>
       ))}
     </div>
