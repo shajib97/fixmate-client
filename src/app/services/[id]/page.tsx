@@ -9,6 +9,8 @@ import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Separator } from "@/components/ui/separator";
+import { getCurrentUser } from "@/lib/auth-server";
+import { RepairRequestForm } from "@/components/repair-request-form";
 
 type Props = { params: Promise<{ id: string }> };
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -20,6 +22,9 @@ export default async function ServiceDetailsPage({ params }: Props) {
   const { id } = await params;
   const service = await getService(id);
   if (!service) notFound();
+  const user = await getCurrentUser();
+  const canBookService = /^[a-f\d]{24}$/i.test(service.id);
+  const signInUrl = `/sign-in?next=${encodeURIComponent(`/services/${service.id}`)}`;
   return (
     <>
       <section className="detail-breadcrumb">
@@ -47,7 +52,9 @@ export default async function ServiceDetailsPage({ params }: Props) {
             </div>
           </div>
           <Card className="detail-side" role="complementary">
-            <Badge variant="secondary" className="detail-category">{service.category}</Badge>
+            <Badge variant="secondary" className="detail-category">
+              {service.category}
+            </Badge>
             <h1>{service.title}</h1>
             <div className="detail-facts">
               <div>
@@ -72,7 +79,8 @@ export default async function ServiceDetailsPage({ params }: Props) {
                 </span>
               </div>
             </div>
-            <Separator /><div className="detail-price">
+            <Separator />
+            <div className="detail-price">
               <span>Starting at</span>
               <strong>${service.basePrice}</strong>
               <small>
@@ -80,18 +88,33 @@ export default async function ServiceDetailsPage({ params }: Props) {
               </small>
             </div>
             <div className="detail-request">
-              <p>
-                Repair requests will open when customer accounts and bookings
-                are connected.
-              </p>
-              <Button asChild className="button button-primary"><Link href="/services">Explore more services <Icon name="arrow" /></Link></Button>
+              {!canBookService ? (
+                <p>Repair requests are unavailable for preview services.</p>
+              ) : !user ? (
+                <Button asChild className="button button-primary">
+                  <Link href={signInUrl}>Request Repair</Link>
+                </Button>
+              ) : user.role !== "customer" ? (
+                <p>Only customers can request a repair.</p>
+              ) : (
+                <RepairRequestForm
+                  key={service.id}
+                  serviceId={service.id}
+                  name={user.name}
+                  email={user.email}
+                  phone={user.phone}
+                />
+              )}
             </div>
-            <Card className="technician-card"><Avatar size="lg" className="technician-avatar"><AvatarFallback>
-                {service.technicianName
-                  .split(" ")
-                  .map((part) => part[0])
-                  .join("")}
-              </AvatarFallback></Avatar>
+            <Card className="technician-card">
+              <Avatar size="lg" className="technician-avatar">
+                <AvatarFallback>
+                  {service.technicianName
+                    .split(" ")
+                    .map((part) => part[0])
+                    .join("")}
+                </AvatarFallback>
+              </Avatar>
               <div>
                 <small>YOUR TECHNICIAN</small>
                 <strong>{service.technicianName}</strong>
