@@ -126,6 +126,14 @@ export default async function RoleDashboard({ params }: Props) {
                 >
                   <Link href="/dashboard/admin/bookings">All Bookings</Link>
                 </Button>
+
+                <Button
+                  asChild
+                  variant="outline"
+                  className="button button-ghost"
+                >
+                  <Link href="/dashboard/admin/transactions">Transactions</Link>
+                </Button>
               </>
             )}
 
