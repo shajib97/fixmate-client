@@ -83,3 +83,9 @@ p { color: var(--copy); }
 [data-slot="card"].auth-card { gap: 0; }
 [data-slot="card"].detail-side { gap: 0; }
 .service-technician { margin: 0 0 12px; color: #63736e; font-size: 12px; }
+.footer-about .social-links { margin-top: 24px; }
+.social-links a { width: 36px; height: 36px; transition: border-color .2s, background .2s; }
+.social-links a:hover { border-color: #bce2d5; background: #ffffff14; }
+.social-links svg { width: 18px; height: 18px; }
+.footer-main .footer-contact { display: flex; align-items: center; gap: 10px; overflow-wrap: anywhere; }
+.footer-contact svg { width: 16px; height: 16px; flex: none; }
