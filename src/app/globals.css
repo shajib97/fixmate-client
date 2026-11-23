@@ -67,6 +67,9 @@ p { color: var(--copy); }
 [data-slot="card"].technician-card { padding: 14px; }
 [data-slot="card"].dashboard-card { width: min(100%, 720px); padding: 32px; gap: 0; }
 [data-slot="card"].dashboard-card.dashboard-overview-card { width: min(100%, 1100px); }
+.dashboard-shell .container { width: min(1400px, calc(100% - 48px)); }
+.dashboard-shell .dashboard-preview, .dashboard-shell .profile-section, .dashboard-shell .section { padding-block: 48px; }
+@media (max-width: 600px) { .dashboard-shell .container { width: calc(100% - 32px); } }
 [data-slot="card"].promise-card { display: grid; grid-template-columns: 38px 1fr; gap: 0 12px; padding: 17px; }
 [data-slot="card"].floating-card { flex-direction: row; padding: 13px 16px; }
 [data-slot="card"].empty-state { align-items: center; }
