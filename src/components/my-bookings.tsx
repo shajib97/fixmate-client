@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { BookingStatusBadge, PaymentStatusBadge, type BookingStatus } from "@/components/booking-status-badge";
+import { DashboardSkeleton } from "@/components/dashboard-skeleton";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { privateApi } from "@/lib/private-api";
@@ -116,7 +117,7 @@ export function MyBookings() {
     return () => controller.abort();
   }, []);
 
-  if (isLoading) return <p role="status">Loading your bookings…</p>;
+  if (isLoading) return <DashboardSkeleton label="Loading your bookings…" />;
   if (error) return <p role="alert">{error}</p>;
 
   if (bookings.length === 0) {

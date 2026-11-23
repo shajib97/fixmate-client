@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { ServiceStatusBadge } from "@/components/service-status-badge";
+import { DashboardSkeleton } from "@/components/dashboard-skeleton";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
@@ -51,7 +52,7 @@ export function AdminServices() {
       </NativeSelect>
     </CardHeader>
     <CardContent>
-      {loading ? <p>Loading services...</p> : items.length === 0 ? <p>No services match this status.</p> :
+      {loading ? <DashboardSkeleton label="Loading services…" /> : items.length === 0 ? <p>No services match this status.</p> :
         <Table>
           <TableHeader><TableRow><TableHead>Service</TableHead><TableHead>Technician</TableHead><TableHead>Status</TableHead><TableHead className="text-right">Actions</TableHead></TableRow></TableHeader>
           <TableBody>{items.map((item) => <TableRow key={item.id}>

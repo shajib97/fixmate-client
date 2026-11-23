@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { DashboardSkeleton } from "@/components/dashboard-skeleton";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { privateApi } from "@/lib/private-api";
@@ -60,7 +61,7 @@ export function AdminTransactions() {
     <Card>
       <CardHeader><CardTitle>Transactions</CardTitle></CardHeader>
       <CardContent className="space-y-6">
-        {loading ? <p role="status">Loading transactions…</p> : error ? (
+        {loading ? <DashboardSkeleton label="Loading transactions…" /> : error ? (
           <p role="alert">{error}</p>
         ) : data ? (
           <>

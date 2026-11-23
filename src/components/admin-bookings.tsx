@@ -2,6 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { BookingStatusBadge, PaymentStatusBadge, statusLabels, type BookingStatus } from "@/components/booking-status-badge";
+import { DashboardSkeleton } from "@/components/dashboard-skeleton";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -75,7 +76,7 @@ export function AdminBookings() {
         </NativeSelect>
       </CardHeader>
       <CardContent>
-        {loading ? <p role="status">Loading bookings…</p> : error ? (
+        {loading ? <DashboardSkeleton label="Loading bookings…" /> : error ? (
           <p role="alert">{error}</p>
         ) : items.length === 0 ? (
           <p>No bookings match this status.</p>

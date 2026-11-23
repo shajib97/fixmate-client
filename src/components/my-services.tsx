@@ -4,6 +4,7 @@ import Link from "next/link";
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { ServiceForm } from "@/components/service-form";
+import { DashboardSkeleton } from "@/components/dashboard-skeleton";
 import { ServiceStatusBadge } from "@/components/service-status-badge";
 import { AlertDialog, AlertDialogAction, AlertDialogCancel, AlertDialogContent, AlertDialogDescription, AlertDialogFooter, AlertDialogHeader, AlertDialogTitle, AlertDialogTrigger } from "@/components/ui/alert-dialog";
 import { Button } from "@/components/ui/button";
@@ -50,7 +51,7 @@ export function MyServices() {
       <Button asChild><Link href="/dashboard/technician/add-service">Add service</Link></Button>
     </CardHeader>
     <CardContent>
-      {loading ? <p>Loading services...</p> : items.length === 0 ? <p>You have not added a service yet.</p> :
+      {loading ? <DashboardSkeleton label="Loading services…" /> : items.length === 0 ? <p>You have not added a service yet.</p> :
         <Table>
           <TableHeader><TableRow><TableHead>Service</TableHead><TableHead>Status</TableHead><TableHead>Availability</TableHead><TableHead className="text-right">Actions</TableHead></TableRow></TableHeader>
           <TableBody>{items.map((item) => <TableRow key={item.id}>

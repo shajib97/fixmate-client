@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { DashboardSkeleton } from "@/components/dashboard-skeleton";
 import Link from "next/link";
 import { privateApi } from "@/lib/private-api";
 
@@ -50,7 +51,7 @@ export function PaymentHistory() {
     return () => controller.abort();
   }, []);
 
-  if (loading) return <p role="status">Loading payment history…</p>;
+  if (loading) return <DashboardSkeleton label="Loading payment history…" />;
   if (error) return <p role="alert">{error}</p>;
 
   if (payments.length === 0) {

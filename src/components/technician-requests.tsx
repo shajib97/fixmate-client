@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
 import { BookingStatusBadge, PaymentStatusBadge, statusLabels, type BookingStatus } from "@/components/booking-status-badge";
+import { DashboardSkeleton } from "@/components/dashboard-skeleton";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import {
@@ -97,7 +98,7 @@ export function TechnicianRequests() {
     }
   }
 
-  if (isLoading) return <p role="status">Loading repair requests…</p>;
+  if (isLoading) return <DashboardSkeleton label="Loading repair requests…" />;
   if (error) return <p role="alert">{error}</p>;
   if (requests.length === 0) return <p>You have no repair requests yet.</p>;
   const visibleRequests = statusFilter

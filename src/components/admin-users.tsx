@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { DashboardSkeleton } from "@/components/dashboard-skeleton";
 import Image from "next/image";
 import { toast } from "sonner";
 import { privateApi } from "@/lib/private-api";
@@ -79,7 +80,7 @@ export function AdminUsers({ currentUserId }: { currentUserId: string }) {
     }
   }
 
-  if (loading) return <p role="status">Loading users…</p>;
+  if (loading) return <DashboardSkeleton label="Loading users…" />;
   if (error) return <p role="alert">{error}</p>;
   if (users.length === 0) return <p>No users found.</p>;
 

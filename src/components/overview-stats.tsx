@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { DashboardSkeleton } from "@/components/dashboard-skeleton";
 import { Card } from "@/components/ui/card";
 import { privateApi } from "@/lib/private-api";
 
@@ -46,7 +47,7 @@ export function OverviewStats({ role }: { role: Role }) {
   }, []);
 
   if (error) return <p role="alert" className="mt-6">{error}</p>;
-  if (!overview) return <p role="status" className="mt-6">Loading overview…</p>;
+  if (!overview) return <div className="mt-6"><DashboardSkeleton label="Loading overview…" variant="cards" /></div>;
 
   const largestCount = Math.max(1, ...Object.values(overview.statusCounts));
   const bookingTotal = Object.values(overview.statusCounts).reduce((sum, count) => sum + count, 0);
