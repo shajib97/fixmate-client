@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Badge } from "@/components/ui/badge";
+import { BookingStatusBadge, PaymentStatusBadge, type BookingStatus } from "@/components/booking-status-badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { privateApi } from "@/lib/private-api";
@@ -18,15 +18,6 @@ import {
   AlertDialogTrigger,
 } from "@/components/ui/alert-dialog";
 
-const statusLabels = {
-  requested: "Requested",
-  accepted: "Accepted",
-  "in-progress": "In progress",
-  completed: "Completed",
-  rejected: "Rejected",
-  cancelled: "Cancelled",
-};
-
 type Booking = {
   _id: string;
   serviceTitle: string;
@@ -34,7 +25,7 @@ type Booking = {
   preferredDate: string;
   basePrice: number;
   finalAmount: number;
-  status: keyof typeof statusLabels;
+  status: BookingStatus;
   paymentStatus: "paid" | "unpaid";
 };
 
@@ -144,10 +135,8 @@ export function MyBookings() {
       {bookings.map((booking) => (
         <Card key={booking._id} className="gap-3 p-6">
           <div className="flex flex-wrap gap-2">
-            <Badge>{statusLabels[booking.status]}</Badge>
-            <Badge variant="outline">
-              {booking.paymentStatus === "paid" ? "Paid" : "Unpaid"}
-            </Badge>
+            <BookingStatusBadge status={booking.status} />
+            <PaymentStatusBadge status={booking.paymentStatus} />
           </div>
 
           <h2 className="text-xl font-semibold">{booking.serviceTitle}</h2>

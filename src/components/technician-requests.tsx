@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { toast } from "sonner";
-import { Badge } from "@/components/ui/badge";
+import { BookingStatusBadge, PaymentStatusBadge, statusLabels, type BookingStatus } from "@/components/booking-status-badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import {
@@ -18,15 +18,9 @@ import {
 import { privateApi } from "@/lib/private-api";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
+import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 
-const statusLabels = {
-  requested: "Requested",
-  accepted: "Accepted",
-  rejected: "Rejected",
-  cancelled: "Cancelled",
-  "in-progress": "In progress",
-  completed: "Completed",
-};
+type StatusFilter = "" | "requested" | "accepted" | "in-progress" | "completed";
 
 type RepairRequest = {
   _id: string;
@@ -36,7 +30,7 @@ type RepairRequest = {
   address: string;
   preferredDate: string;
   problemDescription: string;
-  status: keyof typeof statusLabels;
+  status: BookingStatus;
   basePrice: number;
   finalAmount: number;
   paymentStatus: "paid" | "unpaid";
@@ -47,6 +41,7 @@ export function TechnicianRequests() {
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState("");
   const [updatingId, setUpdatingId] = useState<string | null>(null);
+  const [statusFilter, setStatusFilter] = useState<StatusFilter>("");
 
   useEffect(() => {
     const controller = new AbortController();
@@ -105,12 +100,32 @@ export function TechnicianRequests() {
   if (isLoading) return <p role="status">Loading repair requests…</p>;
   if (error) return <p role="alert">{error}</p>;
   if (requests.length === 0) return <p>You have no repair requests yet.</p>;
+  const visibleRequests = statusFilter
+    ? requests.filter((request) => request.status === statusFilter)
+    : requests;
 
   return (
-    <div className="grid gap-4 md:grid-cols-2">
-      {requests.map((request) => (
+    <>
+      <div className="mb-4 flex items-center gap-3">
+        <Label htmlFor="request-status-filter">Filter by status</Label>
+        <NativeSelect
+          id="request-status-filter"
+          value={statusFilter}
+          onChange={(event) => setStatusFilter(event.target.value as StatusFilter)}
+          className="max-w-52"
+        >
+          <NativeSelectOption value="">All</NativeSelectOption>
+          <NativeSelectOption value="requested">Requested</NativeSelectOption>
+          <NativeSelectOption value="accepted">Accepted</NativeSelectOption>
+          <NativeSelectOption value="in-progress">In progress</NativeSelectOption>
+          <NativeSelectOption value="completed">Completed</NativeSelectOption>
+        </NativeSelect>
+      </div>
+      {visibleRequests.length === 0 ? <p>No requests match this status.</p> : (
+        <div className="grid gap-4 md:grid-cols-2">
+        {visibleRequests.map((request) => (
         <Card key={request._id} className="gap-3 p-6">
-          <Badge className="w-fit">{statusLabels[request.status]}</Badge>
+          <BookingStatusBadge status={request.status} />
           <h2 className="text-xl font-semibold">{request.serviceTitle}</h2>
           <p>Customer: {request.customerName}</p>
           <p>Phone: {request.customerPhone}</p>
@@ -230,13 +245,13 @@ export function TechnicianRequests() {
           {request.status === "completed" && (
             <div className="flex flex-wrap items-center gap-2">
               <p>Final price: ${request.finalAmount.toFixed(2)}</p>
-              <Badge variant="outline">
-                {request.paymentStatus === "paid" ? "Paid" : "Unpaid"}
-              </Badge>
+              <PaymentStatusBadge status={request.paymentStatus} />
             </div>
           )}
         </Card>
-      ))}
-    </div>
+        ))}
+        </div>
+      )}
+    </>
   );
 }

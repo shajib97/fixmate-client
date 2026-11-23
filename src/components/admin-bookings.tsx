@@ -1,22 +1,12 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { Badge } from "@/components/ui/badge";
+import { BookingStatusBadge, PaymentStatusBadge, statusLabels, type BookingStatus } from "@/components/booking-status-badge";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { NativeSelect, NativeSelectOption } from "@/components/ui/native-select";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { privateApi } from "@/lib/private-api";
 
-const statusLabels = {
-  requested: "Requested",
-  accepted: "Accepted",
-  "in-progress": "In progress",
-  completed: "Completed",
-  rejected: "Rejected",
-  cancelled: "Cancelled",
-} as const;
-
-type BookingStatus = keyof typeof statusLabels;
 type Booking = {
   _id: string;
   serviceTitle: string;
@@ -112,8 +102,8 @@ export function AdminBookings() {
                     <TableCell>{booking.technicianName}<div className="text-xs text-muted-foreground">{booking.technicianEmail}</div></TableCell>
                     <TableCell className="whitespace-nowrap">{dateFormat.format(new Date(booking.createdAt))}</TableCell>
                     <TableCell className="whitespace-nowrap">{dateFormat.format(new Date(booking.preferredDate))}</TableCell>
-                    <TableCell><Badge variant="outline">{statusLabels[booking.status]}</Badge></TableCell>
-                    <TableCell><Badge variant="outline">{booking.paymentStatus === "paid" ? "Paid" : "Unpaid"}</Badge></TableCell>
+                    <TableCell><BookingStatusBadge status={booking.status} /></TableCell>
+                    <TableCell><PaymentStatusBadge status={booking.paymentStatus} /></TableCell>
                     <TableCell className="text-right whitespace-nowrap">{priceFormat.format(booking.finalAmount)}</TableCell>
                   </TableRow>
                 ))}
