@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { BookingStatusBadge, PaymentStatusBadge, type BookingStatus } from "@/components/booking-status-badge";
+import { BookingTimeline } from "@/components/booking-timeline";
 import { DashboardSkeleton } from "@/components/dashboard-skeleton";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -28,6 +29,7 @@ type Booking = {
   finalAmount: number;
   status: BookingStatus;
   paymentStatus: "paid" | "unpaid";
+  statusHistory?: { status: BookingStatus | "paid"; changedAt: string }[];
 };
 
 const priceFormatter = new Intl.NumberFormat("en-US", {
@@ -199,6 +201,7 @@ export function MyBookings() {
                 {payingId === booking._id ? "Opening Checkout…" : "Pay Now"}
               </Button>
             )}
+          <BookingTimeline status={booking.status} paymentStatus={booking.paymentStatus} statusHistory={booking.statusHistory} />
         </Card>
       ))}
     </div>

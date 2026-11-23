@@ -4,13 +4,13 @@ FixMate is a device and home appliance repair platform. Customers find technicia
 
 ## Project status and features
 
-Live site: [fixmate-client-sajib10.vercel.app](https://fixmate-client-sajib10.vercel.app). The production API is [fixmate-server-gray.vercel.app](https://fixmate-server-gray.vercel.app). Public catalog pages, demo sign-in and dashboard sessions, and private API role guards have been checked on the deployed sites. The webhook accepts signed events. A Stripe Sandbox Checkout payment was recorded, marked its booking paid, and appeared in customer history and admin transactions.
+Live site: [fixmate-client-sajib10.vercel.app](https://fixmate-client-sajib10.vercel.app). The production API is [fixmate-server-sajib10.vercel.app](https://fixmate-server-sajib10.vercel.app). Public catalog pages, demo sign-in and dashboard sessions, and private API role guards have been checked on the deployed sites. The webhook accepts signed events. A Stripe Sandbox Checkout payment was recorded, marked its booking paid, and appeared in customer history and admin transactions. Production client aliases redirect to the public hostname so Checkout returns to the same browser session.
 
 - Responsive home, About, service catalog, and service detail pages; server-side search, filters, sorting, and pagination.
 - BetterAuth registration and sign-in, protected role-based dashboards, profile editing, and ImgBB photo uploads.
 - Technician service management, admin service approval, customer bookings, technician job status updates, and admin bookings.
 - Stripe Sandbox Checkout, payment verification and webhook handling, customer payment history, and admin transactions with revenue totals.
-- Dashboard overview statistics, loading skeletons, error pages, and empty states.
+- Dashboard overview statistics and booking timelines, loading skeletons, error pages, and empty states.
 
 ## Run locally
 
@@ -30,7 +30,7 @@ The server's `npm run seed:demo -- --apply` command creates two technician accou
 | Submission item | Status |
 | --- | --- |
 | Live site URL | https://fixmate-client-sajib10.vercel.app |
-| Production API | https://fixmate-server-gray.vercel.app |
+| Production API | https://fixmate-server-sajib10.vercel.app |
 | Client repository | https://github.com/shajib97/fixmate-client |
 | Server repository | https://github.com/shajib97/fixmate-server |
 | Admin account | `fixmate.admin.14064371@example.com`; password must be provided privately |
