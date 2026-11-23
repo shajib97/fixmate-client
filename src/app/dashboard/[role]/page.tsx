@@ -6,6 +6,7 @@ import { dashboardPath } from "@/lib/auth-routes";
 import { Icon } from "@/components/icons";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
+import { OverviewStats } from "@/components/overview-stats";
 
 const roleTitles = {
   customer: "Customer",
@@ -38,7 +39,7 @@ export default async function RoleDashboard({ params }: Props) {
   return (
     <section className="dashboard-preview">
       <div className="container">
-        <Card className="dashboard-card">
+        <Card className="dashboard-card dashboard-overview-card">
           <span className="eyebrow">
             {roleTitles[role as keyof typeof roleTitles].toUpperCase()}{" "}
             DASHBOARD
@@ -53,6 +54,8 @@ export default async function RoleDashboard({ params }: Props) {
                 ? "Review technician services before they appear in the public catalog."
                 : "Track your repair requests and check their status."}
           </p>
+
+          <OverviewStats role={role as keyof typeof roleTitles} />
 
           <div className="dashboard-preview-actions flex-wrap">
             {role === "customer" && (
