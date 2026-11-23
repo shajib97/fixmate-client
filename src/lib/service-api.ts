@@ -1,7 +1,7 @@
 import { categories, services, type Service } from "@/lib/catalog";
 
 type Filters = { q?: string; category?: string; mode?: string; sort?: string; page?: string };
-type ApiService = Omit<Service, "icon" | "tone" | "technicianBio">;
+type ApiService = Omit<Service, "icon" | "tone">;
 type ApiList = { items: ApiService[]; total: number; page: number; totalPages: number };
 
 function apiUrl(path: string) {
@@ -16,7 +16,6 @@ function toService(item: ApiService): Service {
     ...item,
     icon: category?.icon ?? "tools",
     tone: category?.tone ?? "mint",
-    technicianBio: "Technician profile details will be available soon.",
   };
 }
 

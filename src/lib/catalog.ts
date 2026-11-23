@@ -22,7 +22,9 @@ export type Service = {
   serviceMode: "Home Visit" | "Shop Drop-off";
   serviceArea: string;
   technicianName: string;
-  technicianBio: string;
+  technicianBio?: string;
+  technicianImage?: string;
+  technicianArea?: string;
   icon: IconName;
   tone: string;
 };

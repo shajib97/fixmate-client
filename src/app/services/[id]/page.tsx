@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { getService } from "@/lib/service-api";
 import { ServiceArt } from "@/components/service-card";
 import { Icon } from "@/components/icons";
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
+import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -108,6 +108,7 @@ export default async function ServiceDetailsPage({ params }: Props) {
             </div>
             <Card className="technician-card">
               <Avatar size="lg" className="technician-avatar">
+                <AvatarImage src={service.technicianImage || undefined} alt={service.technicianName} />
                 <AvatarFallback>
                   {service.technicianName
                     .split(" ")
@@ -118,7 +119,8 @@ export default async function ServiceDetailsPage({ params }: Props) {
               <div>
                 <small>YOUR TECHNICIAN</small>
                 <strong>{service.technicianName}</strong>
-                <p>{service.technicianBio}</p>
+                {service.technicianArea && <p>{service.technicianArea}</p>}
+                {service.technicianBio && <p>{service.technicianBio}</p>}
               </div>
             </Card>
           </Card>
