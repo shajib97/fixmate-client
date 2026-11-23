@@ -1,0 +1,5 @@
+.env
+.env.*
+SUBMISSION.local.md
+.vercel/
+node_modules/

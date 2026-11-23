@@ -1,10 +1,16 @@
 # FixMate
 
-FixMate is an in-progress device and home appliance repair platform. Customers will be able to find a local technician, request a repair, track its status, and pay after the job is completed. Technicians will manage services and requests; admins will review listings and oversee the platform.
+FixMate is a device and home appliance repair platform. Customers find technicians, request repairs, track jobs, and pay after completion. Technicians manage services and requests; admins review listings, users, bookings, and transactions.
 
-## Current state
+## Project status and features
 
-The public client includes a responsive landing page, a service catalog with search, filters, sorting and pagination, service detail pages, an About page, and loading/error/404 states. The public pages read approved services from the separate `fixmate-server` API when `FIXMATE_API_URL` is set. Without that setting, they show 12 clearly marked **preview entries from `src/lib/catalog.ts`**. BetterAuth sign-in and sign-up support customer and technician accounts. Technicians can add, edit, and delete their own service listings; admins can approve or reject them. New and edited services are pending until approved.
+Live site: [fixmate-client-sajib10.vercel.app](https://fixmate-client-sajib10.vercel.app). The production API is [fixmate-server-gray.vercel.app](https://fixmate-server-gray.vercel.app). Public catalog pages, demo sign-in and dashboard sessions, and private API role guards have been checked on the deployed sites. The Stripe Sandbox webhook accepts signed events; a full Checkout payment should be confirmed separately.
+
+- Responsive home, About, service catalog, and service detail pages; server-side search, filters, sorting, and pagination.
+- BetterAuth registration and sign-in, protected role-based dashboards, profile editing, and ImgBB photo uploads.
+- Technician service management, admin service approval, customer bookings, technician job status updates, and admin bookings.
+- Stripe Sandbox Checkout, payment verification and webhook handling, customer payment history, and admin transactions with revenue totals.
+- Dashboard overview statistics, loading skeletons, error pages, and empty states.
 
 ## Run locally
 
@@ -15,16 +21,23 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000).
 
-To use live database services, run the sibling `fixmate-server` project and copy `.env.local.example` to `.env.local`. `FIXMATE_API_URL` is used by server-rendered public pages; `NEXT_PUBLIC_FIXMATE_AUTH_URL` is used by the browser for BetterAuth and JWT-protected APIs. If a configured API is unavailable, the page shows an error instead of silently showing preview data. Service image uploads require `IMGBB_API_KEY` in the server's `.env`.
+Start the sibling [FixMate server](https://github.com/shajib97/fixmate-server), copy `.env.local.example` to `.env.local`, and set `FIXMATE_API_URL` to the server URL. Set `NEXT_PUBLIC_FIXMATE_AUTH_URL` to the client origin (locally, `http://localhost:3000`); Next.js proxies `/api/*` to the server so dashboard session cookies stay on the client host. Without `FIXMATE_API_URL`, public pages show labeled sample services; repair requests require a connected server. Footer contact and social links can be configured in `.env.local`.
 
-## Planned next milestones
+## Demo accounts and submission
 
-1. Customer repair requests and role-specific booking dashboards.
-2. Enforced job-status transitions and Stripe Checkout after completion.
-3. Seeded connected test data, deployment configuration, and production checks.
+The server's `npm run seed:demo -- --apply` command creates two technician accounts, one customer account, 12 approved services, and six bookings. Demo emails: `fixmate.demo.arif@example.com`, `fixmate.demo.samira@example.com`, and `fixmate.demo.customer@example.com`. Their shared password is in the server's Git ignored `.demo-credentials.json`; provide it privately to the reviewer.
+
+| Submission item | Status |
+| --- | --- |
+| Live site URL | https://fixmate-client-sajib10.vercel.app |
+| Production API | https://fixmate-server-gray.vercel.app |
+| Client repository | https://github.com/shajib97/fixmate-client |
+| Server repository | https://github.com/shajib97/fixmate-server |
+| Admin account | `fixmate.admin.14064371@example.com`; password must be provided privately |
+| Technician and customer accounts | Demo emails above; password in the server's ignored credentials file |
 
 ## Stack
 
-Next.js 16 App Router, React 19, TypeScript, Tailwind CSS 4, shadcn/ui, and BetterAuth. The separate backend uses Express, MongoDB, BetterAuth, and ImgBB. Stripe is installed on the backend for the later payment milestone.
+Next.js 16 App Router, React 19, TypeScript, Tailwind CSS 4, shadcn/ui, BetterAuth, Sonner, and Lucide icons. The server uses Express, MongoDB, JWT, ImgBB, and Stripe. Run `npm run lint` and `npm run build` to check the client.
 
-Live URL and test credentials will be added when those systems are implemented and deployed.
+Do not commit account passwords, database credentials, or Stripe keys.
